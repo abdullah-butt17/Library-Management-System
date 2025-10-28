@@ -1,0 +1,12 @@
+{
+    "books": [
+        {
+            "ID": 1,
+            "Name": "HTML",
+            "Author": "Abdullah Butt",
+            "Year": 2024,
+            "Publisher": "Tech hub"
+        }
+    ],
+    "id_counter": 2
+}

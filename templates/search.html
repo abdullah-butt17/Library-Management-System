@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>Search Books</title>
+</head>
+<body>
+    {% extends "base.html" %}
+{% block title %}Search Books{% endblock %}
+{% block content %}
+<h2>🔍 Search Books</h2>
+<form method="POST" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="query" class="form-control" placeholder="Enter title or author" value="{{ query }}">
+        <button class="btn btn-custom" type="submit"><i class="fa fa-search"></i> Search</button>
+    </div>
+</form>
+
+{% if results %}
+<h4>Results:</h4>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Author</th>
+            <th>Year</th>
+            <th>Publisher</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in results %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.name }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.year }}</td>
+            <td>{{ book.publisher }}</td>
+            <td>
+                <a href="{{ url_for('update_book', id=book.id) }}" class="btn btn-sm btn-custom"><i class="fa fa-edit"></i></a>
+                <form action="{{ url_for('delete_book', id=book.id) }}" method="POST" style="display:inline;">
+                    <button class="btn btn-sm btn-danger"><i class="fa fa-trash"></i></button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% elif query %}
+<p>No results found for "{{ query }}"</p>
+{% endif %}
+{% endblock %}
+<script src="../static/script.js"></script>
+</body>
+</html>
